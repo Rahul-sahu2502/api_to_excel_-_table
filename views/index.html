@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API to Excel Converter</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>API to Excel Converter</h1>
+        <p class="subtitle">Convert API Response to Excel</p>
+
+        <div class="form-section">
+            <div class="form-group">
+                <label for="apiUrl">API URL:</label>
+                <input id="apiUrl" type="text" placeholder="https://api.example.com" value="https://apisetu.gov.in/">
+            </div>
+
+            <div class="form-group">
+                <label for="stateCode">LGD State Code:</label>
+                <input id="stateCode" type="text" placeholder="Enter state code">
+            </div>
+
+            <div class="form-group">
+                <label for="apiKey">X-APISETU-APIKEY:</label>
+                <input id="apiKey" type="text" placeholder="Enter API Key">
+            </div>
+
+            <div class="form-group">
+                <label for="clientId">X-APISETU-CLIENTID:</label>
+                <input id="clientId" type="text" placeholder="Enter Client ID">
+            </div>
+
+            <div class="form-group">
+                <label for="endpointType">Select API Endpoint:</label>
+                <select id="endpointType">
+                    <option value="children_3y_6y" selected>Children 3 Years to 6 Years</option>
+                    <option value="children_0m_6m">Children 0 to 6 Months</option>
+                    <option value="children_6m_3y">Children 6 Months to 3 Years</option>
+                    <option value="pregnant_women">Pregnant Women</option>
+                    <option value="lactating_mother">Lactating Mother</option>
+                    <option value="adolescent_girl">Adolescent Girl</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="projectSelect">Select Project(s):</label>
+                <div class="multi-select-wrapper">
+                    <div class="multi-select-header" id="multiSelectHeader">
+                        <span id="selectedProjectsText">Loading projects...</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="multi-select-dropdown" id="multiSelectDropdown" style="display: none;">
+                        <div class="select-all-option">
+                            <label>
+                                <input type="checkbox" id="selectAllProjects">
+                                <strong>Select All Projects</strong>
+                            </label>
+                        </div>
+                        <div id="projectCheckboxList">
+                            <!-- Project checkboxes will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="or-divider">OR</div>
+                <label for="projectId">Enter Project ID(s) manually (comma-separated):</label>
+                <input id="projectId" type="text" placeholder="e.g., 4620 or 4620,4621,4622">
+            </div>
+
+            <div class="form-group">
+                <label for="dateInput">Select Date:</label>
+                <input id="dateInput" type="date" required>
+            </div>
+
+            <div class="button-group">
+                <button id="convertBtn" class="btn btn-primary">Convert to Excel</button>
+                <button id="convertToTableBtn" class="btn btn-secondary">Convert to Table</button>
+            </div>
+        </div>
+
+        <div class="log-section">
+            <h3>Logs & Results</h3>
+            <div id="logArea" class="log-area">
+                <p class="log-info">Waiting for API request...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/javascripts/main.js"></script>
+</body>
+
+</html>
